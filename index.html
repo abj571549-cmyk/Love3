@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Page</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #2c3e50;
+      text-align: center;
+    }
+    .page { display: none; min-height: 100vh; padding: 40px; }
+    .active { display: block; }
+    .cta-box {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      padding: 40px;
+      max-width: 450px;
+      margin: 100px auto;
+    }
+    .cta-box h2 { color: #c0392b; font-size: 26px; margin-bottom: 20px; }
+    .cta-box input {
+      padding: 10px; border: 2px solid #c0392b; border-radius: 10px;
+      width: 80%; font-size: 16px; margin-bottom: 10px;
+    }
+    .cta-box button {
+      background: #c0392b; color: white; border: none;
+      padding: 10px 20px; border-radius: 10px; cursor: pointer;
+      font-size: 16px; transition: background 0.3s;
+    }
+    .cta-box button:hover { background: #e74c3c; }
+    .hint { margin-top: 10px; font-size: 14px; color: #555; }
+    h2 { color: #c0392b; border-bottom: 2px solid #e74c3c;
+      display: inline-block; padding-bottom: 5px; margin-bottom: 20px; }
+    .message-box {
+      background: #fff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      padding: 30px; max-width: 700px; margin: 20px auto; line-height: 1.8;
+      color: #2c3e50; opacity: 0; transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .message-box.show { opacity: 1; transform: translateY(0); }
+    .media {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 30px; margin-top: 30px;
+    }
+    .media img {
+      width: 250px;
+      border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .media img.show { opacity: 1; transform: translateY(0); }
+    .back-heart {
+      margin-top: 40px;
+      font-size: 40px;
+      color: #c0392b;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .back-heart:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- صفحة المقدمة -->
+  <div id="intro" class="page active">
+    <div class="cta-box">
+      <h2>امنيتي وحلم حياتي وقلب ❤️</h2>
+      <input type="password" id="password" placeholder="اكتب كلمة السر هنا">
+      <br>
+      <button onclick="checkPassword()">ادخل</button>
+      <p class="hint">🔑 كلمة السر: اول مره قلبي قابل حياته وقلب ❤️</p>
+    </div>
+  </div>
+
+  <!-- الصفحة التانية -->
+  <div id="main" class="page">
+    <!-- الأغنية -->
+    <audio id="bgMusic" loop>
+      <source src="music1.mp3" type="audio/mp3">
+      متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+
+    <h2>💖 لحظاتنا الجميلة 💖</h2>
+
+    <!-- الرسالة -->
+    <div class="message-box" id="message">
+      <p>
+        مريم حبيبتي عيد حب سعيد على حب غير حياتي وعلى قلب لما دخل قلبي حسسني ان الدنيا بقت اهدى واجمل.  
+        انتي مش بس حبيبتي، انتي الامان والدفا والراحه، وكل مره بتبصيلي فيها بحس اني عايز العمر كله يعدي وانا ماسك ايدك.  
+        بحبك حب يخوفني من جماله، حب يخليني اغار عليكي من الدنيا كلها.  
+        بحب ضحكتك لما تطلع من قلبك، وصوتك لما يناديني واسمي في بوقك يبقى له طعم تاني.  
+        انا معاك مش محتاج اثبت حاجه غير اني اختارك كل يوم، وان قلبي ليكي وبس.  
+        في عيد الحب ده بحبك بطريقه اكبر من الكلام، وبوعدك افضل احبك بنفس الشغف ونفس الدفا مهما عدى وقت او اتغيرت ظروف.  
+        كل عيد حب وانتي نبض قلبي وحكايتي الحلوه وحلمي اللي بتمنى ما يصحاش ❤️
+      </p>
+    </div>
+
+    <!-- الصور -->
+    <div class="media">
+      <img src="photo1.jpg" alt="صورة رومانسية 1">
+      <img src="photo2.jpg" alt="صورة رومانسية 2">
+      <img src="photo3.jpg" alt="صورة رومانسية 3">
+    </div>
+
+    <!-- زر الرجوع -->
+    <div class="back-heart" onclick="goBack()">❤️</div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById('password').value;
+      if(pass === "27/1/2023"){ 
+        document.getElementById('intro').classList.remove('active');
+        document.getElementById('main').classList.add('active');
+
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.play();
+
+        // إظهار الرسالة أولاً
+        setTimeout(() => {
+          document.getElementById('message').classList.add('show');
+        }, 500);
+
+        // الصور تظهر تدريجيًا
+        const items = document.querySelectorAll('.media img');
+        let delay = 2000;
+        items.forEach(item => {
+          setTimeout(() => {
+            item.classList.add('show');
+          }, delay);
+          delay += 1000;
+        });
+      } else {
+        alert("❌ كلمة السر غلط.. جرب تاني يا دنيتي الحلوه ❤️");
+      }
+    }
+
+    function goBack() {
+      document.getElementById('main').classList.remove('active');
+      document.getElementById('intro').classList.add('active');
+    }
+  </script>
+</body>
+</html>
